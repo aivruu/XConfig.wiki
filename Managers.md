@@ -10,8 +10,8 @@ First you need create an object for the manager. Bukkit Example:
 ```Java
 @Override
 public void onEnable() {
-    // The constructor requires a JavaPlugin instance and a Logger object.
-    BukkitConfigurationModel bukkitConfigurationManager = XTools.bukkitManager(this, getServer().getLogger());
+    // The constructor requires a JavaPlugin instance.
+    BukkitConfigurationModel bukkitConfigurationManager = XTools.bukkitManager(this);
 }
 ```
 
@@ -20,8 +20,8 @@ Bungee Example:
 ```Java
 @Override
 public void onEnable() {
-    // The constructor requires a Plugin instance and a Logger object.
-    BungeeConfigurationModel bungeeConfigurationManager = XTools.bungeeManager(this, ProxyServer.getInstance().getLogger());
+    // The constructor requires a Plugin instance.
+    BungeeConfigurationModel bungeeConfigurationManager = XTools.bungeeManager(this);
 }
 ```
 
@@ -36,29 +36,33 @@ Well, let's to see how to reload and do more with the Manager. This is the same 
 public void onEnable() {
     // Creates and loads one or more files.
     // Parameters:
-    //     folderName -> Name of the folder for the files.
+    //     folderName -> Name of the folder for the files, if you won't a folder just let empty the first parameter.
     //     fileName/files -> Name of file/files to create/load.
     configurationManager.build("", "config.yml");
 
     // Reloads a file.
     // Parameters:
+    //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
     //     fileName -> Name of file to reload.
-    configurationManager.reload("config.yml");
+    configurationManager.reload("", "config.yml");
 
     // Saves a file.
     // Parameters:
+    //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
     //     fileName -> Name of file to save.
-    configurationManager.save("config.yml");
+    configurationManager.save("", "config.yml");
 
     // Deletes a file.
     // Parameters:
+    //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
     //     fileName/files -> Name of file/files to delete.
-    configurationManager.delete("config.yml");
+    configurationManager.delete("languages", "messages_en.yml");
 
     // Returns a FileConfiguration object from the file specified.
     // Parameters:
+    //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
     //     fileName-> Name of file to get.
-    configurationManager.file("config.yml");
+    configurationManager.file("languages", "messages_en.yml");
 }
 ```
 
