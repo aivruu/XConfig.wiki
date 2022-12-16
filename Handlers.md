@@ -9,7 +9,7 @@ Creates an object type Handler. Bukkit Example:
 @Override
 public void onEnable() {
     // The constructor requires a BukkitConfigurationHandler object.
-    BukkitConfigurationHandler bukkitConfigurationHandler = XTools.bukkitHandler(bukkitConfigurationManager);
+    BukkitConfigurationHandler bukkitConfigurationHandler = XConfigBukkit.handler(bukkitConfigurationManager);
 }
 ```
 
@@ -19,7 +19,7 @@ Bungee Example:
 @Override
 public void onEnable() {
     // The constructor requires a BungeeConfigurationHandler object.
-    BungeeConfigurationHandler bungeeConfigurationHandler = XTools.bukkitHandler(bukkitConfigurationManager);
+    BungeeConfigurationHandler bungeeConfigurationHandler = XConfigBungee.handler(bungeeConfigurationManager);
 }
 ```
 
