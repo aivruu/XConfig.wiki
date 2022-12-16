@@ -1,7 +1,5 @@
 XConfig provides you two manager types `Bukkit & BungeeCord`. The managers allow you create and manage the configuration files for those platforms. Okay now.
 
-Also is the `XTools` interface, that interface allows you return an instance of the library objects, managers and handlers.
-
 # How to use XConfig managers 
 `But how I can use someone?`
 
@@ -11,7 +9,7 @@ First you need create an object for the manager. Bukkit Example:
 @Override
 public void onEnable() {
     // The constructor requires a JavaPlugin instance.
-    BukkitConfigurationModel bukkitConfigurationManager = XTools.bukkitManager(this);
+    BukkitConfigurationModel bukkitConfigurationManager = XConfigBungee.manager(this);
 }
 ```
 
@@ -21,7 +19,7 @@ Bungee Example:
 @Override
 public void onEnable() {
     // The constructor requires a Plugin instance.
-    BungeeConfigurationModel bungeeConfigurationManager = XTools.bungeeManager(this);
+    BungeeConfigurationModel bungeeConfigurationManager = XConfigBungee.manager(this);
 }
 ```
 
