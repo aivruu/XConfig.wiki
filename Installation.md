@@ -7,7 +7,7 @@ jars:
 If you're using a Dependency Manager, must be insert the `repository` -> `https://jitpack.io/` and the `dependencies`.
 
 Dependencies:
-  - `com.github.InitSync.XConfig:1.1.26` -> Import all the library components
+  - `com.github.InitSync:XConfig:1.1.26` -> Import all the library components
   - `com.github.InitSync.XConfig:bukkit:1.0.0` -> Import the `bukkit` subproject
   - `com.github.InitSync.XConfig:bungee:1.0.0` -> Import the `bungee` subproject
 
