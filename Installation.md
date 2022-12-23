@@ -8,8 +8,8 @@ If you're using a Dependency Manager, must be insert the `repository` -> `https:
 
 Dependencies:
   - `com.github.InitSync:XConfig:1.1.26` -> Import all the library components
-  - `com.github.InitSync.XConfig:bukkit:1.0.0` -> Import the `bukkit` subproject
-  - `com.github.InitSync.XConfig:bungee:1.0.0` -> Import the `bungee` subproject
+  - `com.github.InitSync.XConfig:bukkit:1.1.26` -> Import the `bukkit` subproject
+  - `com.github.InitSync.XConfig:bungee:1.1.26` -> Import the `bungee` subproject
 
 Let's go to see some examples.
 
@@ -22,7 +22,7 @@ repositories {
 
 dependencies {
   // Imports the 'bukkit' subproject.
-  implementation("com.github.InitSync.XConfig:bukkit:1.0.0")
+  implementation("com.github.InitSync.XConfig:bukkit:1.1.26")
 }
 
 tasks {
