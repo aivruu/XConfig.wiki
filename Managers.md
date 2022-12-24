@@ -67,6 +67,12 @@ public void onEnable() {
     //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
     //     fileName-> Name of file to get.
     configurationManager.file("languages", "messages_en.yml");
+    
+    // Checks if the file specified exists or not.
+    // Parameters:
+    //     folderName -> Name of the folder of file, if the file doesn't have a folder, let empty this parameter.
+    //     fileNameName of file to check.
+    configurationManager.isCreated("data", "players_data.yml");
 }
 ```
 
