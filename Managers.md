@@ -38,6 +38,12 @@ public void onEnable() {
     //     fileName/files -> Name of file/files to create/load.
     configurationManager.build("", "config.yml");
 
+    // Creates and loads one or more custom files. This files are not resources (are not inside of plugin jar).
+    // Parameters:
+    //     folderName -> Name of the folder for the files, if you won't a folder just let empty the first parameter.
+    //     fileName/files -> Name of file/files to create/load.
+    configurationManager.buildCustom("data", "players_data.yml");
+
     // Reloads a file.
     // Parameters:
     //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
