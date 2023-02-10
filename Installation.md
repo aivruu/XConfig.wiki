@@ -1,15 +1,14 @@
 • To import the library to your project, you have two options, can use a dependency manager such as **Maven** or **Gradle**, or can import the library jar to project BuildPath.
 
 jars:
-  - `XConfig-bukkit-1.1.3.jar` -> Contains the components for Bukkit platforms.
-  - `XConfig-bungee-1.1.3.jar` -> Contains the components for BungeeCord platforms.
+  - `XConfig-bukkit-1.1.5.jar` -> Contains the components for Bukkit platforms.
+  - `XConfig-bungee-1.1.5.jar` -> Contains the components for BungeeCord platforms.
 
 If you're using a Dependency Manager, must be insert the `repository` -> `https://jitpack.io/` and the `dependencies`.
 
 Dependencies:
-  - `com.github.InitSync:XConfig:1.1.3` -> Import all the library components
-  - `com.github.InitSync.XConfig:bukkit:1.1.3` -> Import the `bukkit` subproject
-  - `com.github.InitSync.XConfig:bungee:1.1.3` -> Import the `bungee` subproject
+  - `com.github.InitSync.XConfig:bukkit:1.1.5` -> Import the adapt for `Bukkit` servers.
+  - `com.github.InitSync.XConfig:bungee:1.1.5` -> Import the adapt for `BungeeCord` proxies.
 
 Let's go to see some examples.
 
@@ -21,13 +20,13 @@ repositories {
 }
 
 dependencies {
-  // Imports the 'bukkit' subproject.
-  implementation("com.github.InitSync.XConfig:bukkit:1.1.3")
+  // Imports the 'Bukkit' adapt.
+  implementation("com.github.InitSync.XConfig:bukkit:1.1.5")
 }
 
 tasks {
   shadowJar {
-    relocate("net.xconfig", "com.yourpackage.libs.xconfig")
+    relocate("net.xconfig.bukkit", "com.yourpackage.libs.xconfig")
     minimize()
   }
 }
@@ -45,9 +44,9 @@ tasks {
 <dependencies>
   <!-- Imports all the library components. -->
   <dependency>
-    <groupId>com.github.InitSync</groupId>
-    <artifactId>XConfig</artifactId>
-    <version>1.1.3</version>
+    <groupId>com.github.InitSync.XConfig</groupId>
+    <artifactId>bungee</artifactId>
+    <version>1.1.5</version>
     <scope>compile</scope>
   </dependency>
 </dependencies>
@@ -67,7 +66,7 @@ tasks {
   <configuration>
     <relocations>
       <relocation>
-        <pattern>net.xconfig</pattern>
+        <pattern>net.xconfig.bungee</pattern>
         <!-- Relocates the library package into your project package. -->
         <shadedPattern>com.yourpackage.libs.xconfig</shadedPattern>
       </relocation>
