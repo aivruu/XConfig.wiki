@@ -9,7 +9,7 @@ Creates an object type Handler. Bukkit Example:
 @Override
 public void onEnable() {
     // The constructor requires a BukkitConfigurationHandler object.
-    BukkitConfigurationHandler bukkitConfigurationHandler = XConfigBukkit.handler(bukkitConfigurationManager);
+    final BukkitConfigurationHandler bukkitConfigurationHandler = XConfigBukkit.newConfigurationHandler(bukkitConfigurationManager);
 }
 ```
 
@@ -19,11 +19,11 @@ Bungee Example:
 @Override
 public void onEnable() {
     // The constructor requires a BungeeConfigurationHandler object.
-    BungeeConfigurationHandler bungeeConfigurationHandler = XConfigBungee.handler(bungeeConfigurationManager);
+    final BungeeConfigurationHandler bungeeConfigurationHandler = XConfigBungee.newConfigurationHandler(bungeeConfigurationManager);
 }
 ```
 
-With this class you can get multiple values from the configuration files and set objects at these files. Some methods that are available.
+With this class you can get multiple values from the configuration files and set objects at these files. Some methods that are available are these.
 
 ```Java
 // The BungeeConfigurationHandler interface has the same methods and someone's more.
@@ -31,7 +31,6 @@ With this class you can get multiple values from the configuration files and set
 /**
  * Set an object inside of file at the specified path.
  *
- * @param folderName Name of the folder of file (let empty if the file doesn't have folder).
  * @param fileName Name of file.
  * @param toPath Path for the value.
  * @param object Object/Value to set.
@@ -41,31 +40,28 @@ void write(String fileName, String toPath, Object object);
 /**
  * Returns a String from path requested.
  *
- * @param folderName Name of the folder of file (let empty if the file doesn't have folder).
  * @param fileName Name of file.
  * @param path Path required.
  * @param colorize Do you want to colorize the text?
  * @return A string.
  */
-String text(String folderName, String fileName, String path, boolean colorize);
+String text(String fileName, String path, boolean colorize);
 
 /**
  * Returns a number.
  *
- * @param folderName Name of the folder of file (let empty if the file doesn't have folder).
  * @param fileName Name of file.
  * @param path Path required.
  * @return A number
  */
-int number(String folderName, String fileName, String path);
+int number(String fileName, String path);
 
 /**
  * Returns a boolean.
  *
- * @param folderName Name of the folder of file (let empty if the file doesn't have folder).
  * @param fileName Name of file.
  * @param path Path required.
  * @return A boolean value.
  */
-boolean condition(String folderName, String fileName, String path);
+boolean condition(String fileName, String path);
 ```
