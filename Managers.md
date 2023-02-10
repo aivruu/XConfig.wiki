@@ -9,7 +9,7 @@ First you need create an object for the manager. Bukkit Example:
 @Override
 public void onEnable() {
     // The constructor requires a JavaPlugin instance.
-    BukkitConfigurationModel bukkitConfigurationManager = XConfigBungee.manager(this);
+    final ConfigurationManager bukkitConfigurationManager = XConfigBungee.newConfigurationManager(this);
 }
 ```
 
@@ -19,7 +19,7 @@ Bungee Example:
 @Override
 public void onEnable() {
     // The constructor requires a Plugin instance.
-    BungeeConfigurationModel bungeeConfigurationManager = XConfigBungee.manager(this);
+    final ConfigurationManager bungeeConfigurationManager = XConfigBungee.newConfigurationManager(this);
 }
 ```
 
@@ -32,47 +32,37 @@ Well, let's to see how to reload and do more with the Manager. This is the same 
 ```Java
 @Override
 public void onEnable() {
-    // Creates and loads one or more files.
+    // Creates and loads one or more files. Includes normal and custom files.
     // Parameters:
-    //     folderName -> Name of the folder for the files, if you won't a folder just let empty the first parameter.
-    //     fileName/files -> Name of file/files to create/load.
+    //   folderName -> Name of the folder for the files, if you won't a folder just let empty the first parameter.
+    //   fileName/files -> Name of file/files to create/load.
+    //   custom -> Specify if the file(s) to create will be custom or normal.   
     configurationManager.build("", "config.yml");
-
-    // Creates and loads one or more custom files. This files are not resources (are not inside of plugin jar).
-    // Parameters:
-    //     folderName -> Name of the folder for the files, if you won't a folder just let empty the first parameter.
-    //     fileName/files -> Name of file/files to create/load.
-    configurationManager.buildCustom("data", "players_data.yml");
 
     // Reloads a file.
     // Parameters:
-    //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
-    //     fileName -> Name of file to reload.
-    configurationManager.reload("", "config.yml");
+    //   fileName/files -> Name of file/files to reload.
+    configurationManager.reload("config.yml");
 
     // Saves a file.
     // Parameters:
-    //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
-    //     fileName -> Name of file to save.
-    configurationManager.save("", "config.yml");
+    //   fileName/files -> Name of file/files to save.
+    configurationManager.save("config.yml");
 
     // Deletes a file.
     // Parameters:
-    //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
-    //     fileName/files -> Name of file/files to delete.
-    configurationManager.delete("languages", "messages_en.yml");
+    //   fileName/files -> Name of file/files to delete.
+    configurationManager.delete("messages_en.yml");
 
-    // Returns a FileConfiguration object from the file specified.
+    // Returns a `FileConfiguration` or `Configuration` object (depends on the adapt used) from the file specified.
     // Parameters:
-    //     folderName -> Name of the folder for the file, if you won't a folder just let empty the first parameter.
-    //     fileName-> Name of file to get.
-    configurationManager.file("languages", "messages_en.yml");
-    
-    // Checks if the file specified exists or not.
+    //   fileName -> Name of file to get.
+    final Configuration messages = configurationManager.get("messages_en.yml");
+
+    // Returns a List of `FileConfiguration`/`Configuration` objects (depends on the adapt used) requested.
     // Parameters:
-    //     folderName -> Name of the folder of file, if the file doesn't have a folder, let empty this parameter.
-    //     fileNameName of file to check.
-    configurationManager.isCreated("data", "players_data.yml");
+    //   files -> Name of the files to get.
+    final List<FileConfiguration> configurations = configurationManager.get("config.yml", "messages.yml", "spawn.yml");
 }
 ```
 
