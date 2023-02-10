@@ -8,8 +8,8 @@ Creates an object type Handler. Bukkit Example:
 ```Java
 @Override
 public void onEnable() {
-    // The constructor requires a BukkitConfigurationHandler object.
-    final BukkitConfigurationHandler bukkitConfigurationHandler = XConfigBukkit.newConfigurationHandler(bukkitConfigurationManager);
+    // The constructor requires a ConfigurationHandler (Bukkit type) object.
+    final ConfigurationHandler bukkitConfigurationHandler = XConfigBukkit.newConfigurationHandler(bukkitConfigurationManager);
 }
 ```
 
@@ -18,8 +18,8 @@ Bungee Example:
 ```Java
 @Override
 public void onEnable() {
-    // The constructor requires a BungeeConfigurationHandler object.
-    final BungeeConfigurationHandler bungeeConfigurationHandler = XConfigBungee.newConfigurationHandler(bungeeConfigurationManager);
+    // The constructor requires a ConfigurationHandler (Bungee type) object.
+    final ConfigurationHandler bungeeConfigurationHandler = XConfigBungee.newConfigurationHandler(bungeeConfigurationManager);
 }
 ```
 
