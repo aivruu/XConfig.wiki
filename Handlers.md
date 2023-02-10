@@ -26,42 +26,42 @@ public void onEnable() {
 With this class you can get multiple values from the configuration files and set objects at these files. Some methods that are available are these.
 
 ```Java
-// The BungeeConfigurationHandler interface has the same methods and someone's more.
-
-/**
- * Set an object inside of file at the specified path.
- *
- * @param fileName Name of file.
- * @param toPath Path for the value.
- * @param object Object/Value to set.
- */
-void write(String fileName, String toPath, Object object);
+public interface ConfigurationHandler {
+  /**
+   * Set an object inside of file at the specified path.
+   *
+   * @param fileName Name of file.
+   * @param toPath Path for the value.
+   * @param value Value to set.
+   */
+  void write(String fileName, String path, Object value);
 	
-/**
- * Returns a String from path requested.
- *
- * @param fileName Name of file.
- * @param path Path required.
- * @param colorize Do you want to colorize the text?
- * @return A string.
- */
-String text(String fileName, String path, boolean colorize);
+  /**
+   * Returns a String from path requested.
+   *
+   * @param fileName Name of file.
+   * @param path Path required.
+   * @param colorize Do you want to colorize the text?
+   * @return A string.
+   */
+  String text(String fileName, String path, boolean colorize);
 
-/**
- * Returns a number.
- *
- * @param fileName Name of file.
- * @param path Path required.
- * @return A number
- */
-int number(String fileName, String path);
+  /**
+   * Returns a number.
+   *
+   * @param fileName Name of file.
+   * @param path Path required.
+   * @return A number
+   */
+  int number(String fileName, String path);
 
-/**
- * Returns a boolean.
- *
- * @param fileName Name of file.
- * @param path Path required.
- * @return A boolean value.
- */
-boolean condition(String fileName, String path);
+ /**
+   * Returns a boolean.
+   *
+   * @param fileName Name of file.
+   * @param path Path required.
+   * @return A boolean value.
+   */
+  boolean condition(String fileName, String path);
+}
 ```
