@@ -9,20 +9,20 @@ First you need create an object for the manager. Like this:
 @Override
 public void onEnable() {
   // For Bukkit platforms the constructor requires a JavaPlugin instance.
-  final ConfigurationManager bukkitConfigurationManager = SimpleConfigurationManager.register(javaPlugin);
-  // For Bukkit platforms the constructor requires a Plugininstance.
-  final ConfigurationManager bungeeConfigurationManager = SimpleConfigurationManager.register(plugin);
+  ConfigurationManager bukkitManager = SimpleConfigurationManager.register(javaPlugin);
+  // For Bukkit platforms the constructor requires a Plugin instance.
+  ConfigurationManager bungeeManager = SimpleConfigurationManager.register(plugin);
 }
 ```
 
 Also, you can get the current manager instance using the singleton method.
 ```Java
-final ConfigurationManager manager = SimpleConfigurationManager.get();
+final ConfigurationManager singleton = SimpleConfigurationManager.get();
 ```
 
 For unregister the manager instance you can use the method.
 ```Java
-manager = SimpleConfigurationManager.unregister();
+bukkitManager = SimpleConfigurationManager.unregister();
 ```
 
 Perfect, now, how to I can create a file? Or how to I can reload it?
