@@ -1,25 +1,14 @@
-Let's talk about the library handlers. There're two handler types `BukkitConfigurationHandler` and `BungeeConfigurationHandler`, these handlers are same at their majory but they have some differences.
+Let's talk about the library handlers. These are called as `ConfigurationHandler`, it allows you get multiple values from your configuration files.
 
 # How to use the XConfig handlers
 `How to I can use a Configuration Handler?`
 
-Creates an object type Handler. Bukkit Example:
-
+Creates an object type Handler. Like this:
 ```Java
 @Override
 public void onEnable() {
-    // The constructor requires a ConfigurationHandler (Bukkit type) object.
-    final ConfigurationHandler bukkitConfigurationHandler = XConfigBukkit.newConfigurationHandler(bukkitConfigurationManager);
-}
-```
-
-Bungee Example:
-
-```Java
-@Override
-public void onEnable() {
-    // The constructor requires a ConfigurationHandler (Bungee type) object.
-    final ConfigurationHandler bungeeConfigurationHandler = XConfigBungee.newConfigurationHandler(bungeeConfigurationManager);
+    // The constructor requires a ConfigurationManager instance object.
+    final ConfigurationHandler configurationHandler = SimpleConfigurationHandler.register(configurationManager);
 }
 ```
 
