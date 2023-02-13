@@ -1,14 +1,14 @@
 • To import the library to your project, you have two options, can use a dependency manager such as **Maven** or **Gradle**, or can import the library jar to project BuildPath.
 
 jars:
-  - `XConfig-bukkit-1.1.5.jar` -> Contains the components for Bukkit platforms.
-  - `XConfig-bungee-1.1.5.jar` -> Contains the components for BungeeCord platforms.
+  - `XConfig-bukkit-1.1.6.jar` -> Contains the components for Bukkit platforms.
+  - `XConfig-bungee-1.1.6.jar` -> Contains the components for BungeeCord platforms.
 
 If you're using a Dependency Manager, must be insert the `repository` -> `https://jitpack.io/` and the `dependencies`.
 
 Dependencies:
-  - `com.github.InitSync.XConfig:bukkit:1.1.5` -> Import the adapt for `Bukkit` servers.
-  - `com.github.InitSync.XConfig:bungee:1.1.5` -> Import the adapt for `BungeeCord` proxies.
+  - `com.github.InitSync.XConfig:bukkit:1.1.6` -> Import the adapt for `Bukkit` servers.
+  - `com.github.InitSync.XConfig:bungee:1.1.6` -> Import the adapt for `BungeeCord` proxies.
 
 Let's go to see some examples.
 
@@ -21,7 +21,7 @@ repositories {
 
 dependencies {
   // Imports the 'Bukkit' adapt.
-  implementation("com.github.InitSync.XConfig:bukkit:1.1.5")
+  implementation("com.github.InitSync.XConfig:bukkit:1.1.6")
 }
 
 tasks {
@@ -46,7 +46,7 @@ tasks {
   <dependency>
     <groupId>com.github.InitSync.XConfig</groupId>
     <artifactId>bungee</artifactId>
-    <version>1.1.5</version>
+    <version>1.1.6</version>
     <scope>compile</scope>
   </dependency>
 </dependencies>
