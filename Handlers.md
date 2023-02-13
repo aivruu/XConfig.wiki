@@ -8,8 +8,18 @@ Creates an object type Handler. Like this:
 @Override
 public void onEnable() {
     // The constructor requires a ConfigurationManager instance object.
-    final ConfigurationHandler configurationHandler = SimpleConfigurationHandler.register(configurationManager);
+    ConfigurationHandler handler = SimpleConfigurationHandler.register(configurationManager);
 }
+```
+
+Also, you can get the current handler instance using the singleton method.
+```Java
+final ConfigurationHandler singleton = SimpleConfigurationHandler.get();
+```
+
+For unregister the handler instance you can use the method.
+```Java
+handler = SimpleConfigurationHandler.unregister();
 ```
 
 With this class you can get multiple values from the configuration files and set objects at these files. Some methods that are available are these.
